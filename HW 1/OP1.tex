@@ -1,0 +1,93 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{times}
+\usepackage{hyperref}
+\usepackage{graphicx}
+
+\begin{document}
+
+
+\begin{center}
+    {\LARGE \textbf{Scheduling in Operating Systems}}\\[1cm]
+\end{center}
+
+
+\noindent
+\textbf{Course:} CS 3642 --- Artificial Intelligence\\
+\textbf{Student:} James Widner\\
+\textbf{ID:} 001121770\\
+\textbf{Date:} \today
+
+\vspace{1cm} 
+
+\section*{Abstract}
+Scheduling is one of the most fundamental responsibilities of an operating system. 
+Because modern systems run more processes than available CPUs, the operating system must fairly and efficiently allocate CPU time. 
+This paper explores scheduling concepts, algorithms, and their implementation in Windows. 
+
+\section{Introduction}
+Scheduling is the policy and mechanism by which an operating system decides which process or thread should execute at a given time. 
+It directly influences CPU utilization, throughput, response time, and fairness across processes. 
+In Windows and other modern systems, scheduling is essential for multitasking, user responsiveness, and overall performance.
+
+\section{Types of Scheduling}
+Scheduling occurs at multiple levels in an operating system:
+
+\begin{itemize}
+    \item \textbf{Long-term scheduling:} Determines which jobs are admitted into the system for execution, controlling the degree of multiprogramming. 
+    \item \textbf{Medium-term scheduling:} Temporarily suspends or resumes processes to improve the mix of I/O-bound and CPU-bound jobs. 
+    \item \textbf{Short-term scheduling:} Also known as CPU scheduling, it selects which ready process in main memory will run next. This decision occurs frequently and is crucial to system responsiveness.
+\end{itemize}
+
+\section{Scheduling Algorithms}
+Different algorithms implement scheduling policies, each with advantages and trade-offs:
+
+\begin{itemize}
+    \item \textbf{First-Come, First-Served (FCFS):} Processes run in the order they arrive. Simple, but long jobs may delay shorter ones (the convoy effect). 
+    \item \textbf{Shortest Job First (SJF):} Prioritizes jobs with the smallest estimated execution time, minimizing average waiting time but requiring accurate prediction of job lengths.
+    \item \textbf{Round Robin (RR):} Each process receives a fixed time slice (quantum). This is common in time-sharing systems and ensures fair access to the CPU. 
+    \item \textbf{Priority Scheduling:} Assigns priorities to processes, running the highest-priority one first. Without safeguards, low-priority processes risk starvation. 
+    \item \textbf{Multilevel Feedback Queues (MLFQ):} Organizes processes into multiple queues and dynamically adjusts priorities. This approach balances responsiveness and fairness. 
+\end{itemize}
+
+\section{Windows Scheduling}
+Windows implements a preemptive, priority-based scheduler that operates on threads rather than processes:
+
+\begin{itemize}
+    \item Each thread is assigned a priority ranging from 0 to 31. 
+    \item The scheduler always executes the highest-priority thread that is ready to run. 
+    \item For threads with the same priority, Windows uses round-robin scheduling with a configurable time quantum. 
+    \item Priorities are divided into two classes: 0--15 for normal applications and 16--31 for real-time tasks. 
+    \item To prevent starvation, Windows dynamically adjusts priorities through \textit{priority boosting} and \textit{decay}. Interactive threads, such as those responding to user input, are boosted to maintain responsiveness. 
+\end{itemize}
+
+\section{Importance of Scheduling}
+Efficient scheduling policies achieve several goals:
+
+\begin{itemize}
+    \item \textbf{Fairness:} Ensures all processes get CPU time. 
+    \item \textbf{Responsiveness:} Maintains quick responses for user interactions. 
+    \item \textbf{Throughput:} Maximizes the number of jobs completed per unit time. 
+    \item \textbf{CPU Utilization:} Keeps the processor busy as much as possible. 
+    \item \textbf{Predictability:} Provides consistent performance across applications. 
+\end{itemize}
+
+\section{Conclusion}
+Scheduling is at the heart of multitasking operating systems. 
+Through a combination of algorithms and mechanisms, Windows ensures that interactive tasks remain responsive while background tasks are processed efficiently. 
+Understanding schedulers is essential for grasping how operating systems deliver fairness, performance, and reliability.
+
+\section*{References}
+\begin{itemize}
+    \item Microsoft Learn. ``Scheduling.'' Available at: \url{https://learn.microsoft.com/en-us/windows/win32/procthread/scheduling} 
+    \item Silberschatz, A., Galvin, P. B., \& Gagne, G. (2018). \textit{Operating System Concepts} (10th ed.). Wiley.
+\end{itemize}
+
+\end{document}
